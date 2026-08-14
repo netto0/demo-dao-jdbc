@@ -16,15 +16,6 @@ public class DB {
 	public static Connection getConnection() {
 		if (conn == null) {
 			try {
-
-				System.out.println("Drivers disponíveis:");
-
-				var drivers = DriverManager.getDrivers();
-
-				while (drivers.hasMoreElements()) {
-					System.out.println(drivers.nextElement());
-				}
-
 				Properties props = loadProperties();
 				String url = props.getProperty("dburl");
 				conn = DriverManager.getConnection(url, props);
