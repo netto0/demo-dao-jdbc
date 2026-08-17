@@ -18,5 +18,10 @@ public class Program {
         for (Seller seller : filteredSellers) {
             System.out.println(seller);
         }
+        System.out.println("=== Test #3: seller findAll ===");
+        List<Seller> sellers = sellerDao.findAll();
+        for (Seller seller : sellers) {
+            System.out.println(seller);
+        }
     }
 }
