@@ -1,7 +1,9 @@
 package application;
 
+import java.util.Date;
 import java.util.List;
 
+import db.DbException;
 import model.dao.DaoFactory;
 import model.dao.SellerDao;
 import model.entities.Department;
@@ -14,7 +16,8 @@ public class Program {
         System.out.println("=== Test #1: seller findById ===");
         System.out.println(sellerDao.findById(3));
         System.out.println("=== Test #2: seller findByDepartment ===");
-        List<Seller> filteredSellers = sellerDao.findByDepartment(new Department(2, "Electronics"));
+        Department department = new Department(2, "Electronics");
+        List<Seller> filteredSellers = sellerDao.findByDepartment(department);
         for (Seller seller : filteredSellers) {
             System.out.println(seller);
         }
@@ -23,5 +26,21 @@ public class Program {
         for (Seller seller : sellers) {
             System.out.println(seller);
         }
+
+        System.out.println("=== Test #4: Insert seller ===");
+        Seller chulapa = new Seller();
+        chulapa.setName("Renato Gaucho");
+        chulapa.setEmail("rgaucho@gmail.com");
+        chulapa.setBirthDate(new Date());
+        chulapa.setBaseSalary(5400.99);
+        chulapa.setDepartment(department);
+
+        try {
+            sellerDao.insert(chulapa);
+            System.out.println("Inserted! Seller id = " + chulapa.getId());
+        } catch (Exception e) {
+            throw new DbException(e.getMessage());
+        }
+
     }
 }
