@@ -27,17 +27,27 @@ public class Program {
             System.out.println(seller);
         }
 
-        System.out.println("=== Test #4: Insert seller ===");
-        Seller chulapa = new Seller();
-        chulapa.setName("Renato Gaucho");
-        chulapa.setEmail("rgaucho@gmail.com");
-        chulapa.setBirthDate(new Date());
-        chulapa.setBaseSalary(5400.99);
-        chulapa.setDepartment(department);
+        // System.out.println("=== Test #4: Insert seller ===");
+        // Seller chulapa = new Seller();
+        // chulapa.setName("Renato Gaucho");
+        // chulapa.setEmail("rgaucho@gmail.com");
+        // chulapa.setBirthDate(new Date());
+        // chulapa.setBaseSalary(5400.99);
+        // chulapa.setDepartment(department);
+
+        // try {
+        // sellerDao.insert(chulapa);
+        // System.out.println("Inserted! Seller id = " + chulapa.getId());
+        // } catch (Exception e) {
+        // throw new DbException(e.getMessage());
+        // }
+
+        System.out.println("=== Test #5: Update seller ===");
+        Seller sellerToUpdate = new Seller(10, "Ronaldo Fenomeno", "ronaldinho9@gmail.com", new Date(), 600000.00,
+                new Department(4, "Books"));
 
         try {
-            sellerDao.insert(chulapa);
-            System.out.println("Inserted! Seller id = " + chulapa.getId());
+            sellerDao.update(sellerToUpdate);
         } catch (Exception e) {
             throw new DbException(e.getMessage());
         }
